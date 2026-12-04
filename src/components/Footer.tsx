@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Team Attribution Placeholders */}
+          {/* Team Attribution */}
           <div className="md:col-span-3">
             <div className="border border-[#F3F0E8]/16 bg-[#1E221F] p-4 space-y-3 font-mono">
               <div className="text-[10px] tracking-[0.2em] text-[#B69A67]">
@@ -71,11 +71,11 @@ export const Footer: React.FC = () => {
               <div className="space-y-2 text-[11px]">
                 <div className="flex items-center justify-between gap-2 border-b border-[#F3F0E8]/12 pb-2">
                   <span className="text-[#AAA99F]">TEAM NAME</span>
-                  <span className="text-[#F3F0E8] font-bold">[TEAM NAME]</span>
+                  <span className="text-[#F3F0E8] font-bold">DESIGN CREW</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[#AAA99F]">TEAM ID</span>
-                  <span className="text-[#B69A67] font-bold">[TEAM ID]</span>
+                  <span className="text-[#B69A67] font-bold">TEAM-26-0046</span>
                 </div>
               </div>
             </div>
