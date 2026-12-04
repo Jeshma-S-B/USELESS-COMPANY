@@ -1,1 +1,1 @@
-# useless-company1
+# USELESS-COMPANY
