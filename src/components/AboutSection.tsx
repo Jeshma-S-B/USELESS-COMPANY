@@ -44,7 +44,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative bg-[#F3F0E8] text-[#171A18] swiss-grid-light py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#171A18]/20"
+      className="scroll-mt-20 relative bg-[#F3F0E8] text-[#171A18] swiss-grid-light py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#171A18]/20"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Top Row: Editorial Monograph Spread */}

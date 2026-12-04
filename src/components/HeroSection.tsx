@@ -57,23 +57,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className="relative min-h-[100svh] bg-[#171A18] text-[#F3F0E8] swiss-grid-dark overflow-hidden flex flex-col pt-20 pb-5 px-5 sm:px-8 lg:px-12"
     >
       {/* Dramatic Architectural Studio Lighting */}
-      <div
-        className="pointer-events-none absolute -top-32 right-[4%] w-[640px] h-[640px] rounded-full opacity-[0.3] blur-[150px]"
-        style={{ backgroundColor: '#173D32' }}
-      />
-      <div
-        className="pointer-events-none absolute top-[22%] right-[12%] w-[420px] h-[420px] rounded-full opacity-[0.14] blur-[130px] transition-transform duration-700 ease-out"
-        style={{
-          backgroundColor: '#B69A67',
-          transform: prefersReducedMotion
-            ? undefined
-            : `translate3d(${mousePos.x * -18}px, ${mousePos.y * -14}px, 0)`,
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full opacity-[0.12] blur-[140px]"
-        style={{ backgroundColor: '#B69A67' }}
-      />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute -top-32 right-[4%] w-[640px] h-[640px] rounded-full opacity-[0.3] blur-[150px]"
+          style={{ backgroundColor: '#173D32' }}
+        />
+        <div
+          className="absolute top-[22%] right-[12%] w-[420px] h-[420px] rounded-full opacity-[0.14] blur-[130px] transition-transform duration-700 ease-out"
+          style={{
+            backgroundColor: '#B69A67',
+            transform: prefersReducedMotion
+              ? undefined
+              : `translate3d(${mousePos.x * -18}px, ${mousePos.y * -14}px, 0)`,
+          }}
+        />
+        <div
+          className="absolute -bottom-28 -left-24 w-[460px] h-[460px] rounded-full opacity-[0.12] blur-[140px]"
+          style={{ backgroundColor: '#B69A67' }}
+        />
+      </div>
 
       {/* Top Exhibition Telemetry Bar */}
       <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 border-y border-[#F3F0E8]/14 py-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-[#AAA99F] animate-reveal-1 relative z-10">
@@ -194,7 +196,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }
           >
             {/* Plane 1 (Deep Back): Architectural Alcove & Orbital Reticle */}
-            <div className="hero-plane-back pointer-events-none absolute -inset-3 sm:-inset-5 border border-[#F3F0E8]/10 bg-[#141715]/70">
+            <div className="hero-plane-back pointer-events-none absolute inset-0 overflow-hidden sm:overflow-visible sm:-inset-5 border border-[#F3F0E8]/10 bg-[#141715]/70">
               {/* Metallic Corner Brackets */}
               <div className="absolute top-0 left-0 w-5 h-5 border-t border-l border-[#B69A67]/80" />
               <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-[#C6D0BE]/40" />
@@ -317,7 +319,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Plane 5 (Rotating Brass Gallery Seal) */}
-            <div className="hero-plane-seal pointer-events-none absolute -top-5 right-1 sm:-top-6 sm:-right-6 z-30 w-20 h-20 sm:w-24 sm:h-24">
+            <div className="hero-plane-seal pointer-events-none absolute -top-4 right-3 w-16 h-16 sm:-top-6 sm:-right-6 sm:w-24 sm:h-24 z-30">
               <svg
                 viewBox="0 0 120 120"
                 className="w-full h-full animate-spin-slow drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)]"

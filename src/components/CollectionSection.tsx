@@ -109,9 +109,90 @@ const EXHIBIT_THEMES: Record<string, ExhibitTheme> = {
     plaqueLabel: 'ROOM VI // PHASE TRANSITION',
     isDark: false,
   },
+  'void-cube': {
+    cardBg: 'bg-[#171A18]',
+    hoverBg: 'hover:bg-[#1C201D]',
+    matBg: 'bg-[#1E221F]',
+    border: 'border-[#F3F0E8]/15',
+    titleColor: 'text-[#F3F0E8]',
+    mutedColor: 'text-[#AAA99F]',
+    bodyColor: 'text-[#F3F0E8]/80',
+    priceColor: 'text-[#B69A67]',
+    badgeClass: 'bg-[#B69A67] text-[#171A18]',
+    plaqueLabel: 'ROOM VII // WELDED VACUUM',
+    isDark: true,
+  },
+  'one-glove': {
+    cardBg: 'bg-[#F3F0E8]',
+    hoverBg: 'hover:bg-[#EAE5DA]',
+    matBg: 'bg-[#EAE5DA]',
+    border: 'border-[#171A18]/20',
+    titleColor: 'text-[#171A18]',
+    mutedColor: 'text-[#57564F]',
+    bodyColor: 'text-[#171A18]/85',
+    priceColor: 'text-[#173D32]',
+    badgeClass: 'bg-[#B69A67] text-[#171A18]',
+    plaqueLabel: 'ROOM VIII // ALPINE ASYMMETRY',
+    isDark: false,
+  },
+  'timeless-00': {
+    cardBg: 'bg-[#1B1F1C]',
+    hoverBg: 'hover:bg-[#202521]',
+    matBg: 'bg-[#141715]',
+    border: 'border-[#F3F0E8]/16',
+    titleColor: 'text-[#F3F0E8]',
+    mutedColor: 'text-[#C6D0BE]',
+    bodyColor: 'text-[#F3F0E8]/82',
+    priceColor: 'text-[#B69A67]',
+    badgeClass: 'bg-[#F3F0E8] text-[#171A18]',
+    plaqueLabel: 'ROOM IX // ZERO CHRONOMETRY',
+    isDark: true,
+  },
+  'silence-box': {
+    cardBg: 'bg-[#173D32]',
+    hoverBg: 'hover:bg-[#1B463A]',
+    matBg: 'bg-[#123027]',
+    border: 'border-[#F3F0E8]/18',
+    titleColor: 'text-[#F3F0E8]',
+    mutedColor: 'text-[#C6D0BE]',
+    bodyColor: 'text-[#F3F0E8]/85',
+    priceColor: 'text-[#F3F0E8]',
+    badgeClass: 'bg-[#B69A67] text-[#171A18]',
+    plaqueLabel: 'ROOM X // ANECHOIC CHAMBER',
+    isDark: true,
+  },
+  'air-reserve': {
+    cardBg: 'bg-[#E1E6DC]',
+    hoverBg: 'hover:bg-[#D8DFD2]',
+    matBg: 'bg-[#F3F0E8]',
+    border: 'border-[#171A18]/20',
+    titleColor: 'text-[#171A18]',
+    mutedColor: 'text-[#4B4D46]',
+    bodyColor: 'text-[#171A18]/85',
+    priceColor: 'text-[#173D32]',
+    badgeClass: 'bg-[#173D32] text-[#F3F0E8]',
+    plaqueLabel: 'ROOM XI // ATMOSPHERIC VINTAGE',
+    isDark: false,
+  },
+  'final-pixel': {
+    cardBg: 'bg-[#EAE5DA]',
+    hoverBg: 'hover:bg-[#E2DDD0]',
+    matBg: 'bg-[#F3F0E8]',
+    border: 'border-[#171A18]/20',
+    titleColor: 'text-[#171A18]',
+    mutedColor: 'text-[#57564F]',
+    bodyColor: 'text-[#171A18]/85',
+    priceColor: 'text-[#173D32]',
+    badgeClass: 'bg-[#171A18] text-[#F3F0E8]',
+    plaqueLabel: 'ROOM XII // 1×1 MONOLITH',
+    isDark: false,
+  },
 };
 
-const DEFAULT_LIGHT_THEME: ExhibitTheme = EXHIBIT_THEMES['solo-sock'];
+const DEFAULT_LIGHT_THEME: ExhibitTheme = {
+  ...EXHIBIT_THEMES['solo-sock'],
+  plaqueLabel: 'ARCHIVE ROOM // UNCATALOGUED',
+};
 
 export const CollectionSection: React.FC<CollectionSectionProps> = ({
   products,
@@ -146,7 +227,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   return (
     <section
       id="collection"
-      className="relative bg-[#F3F0E8] text-[#171A18] swiss-grid-light py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-b border-[#171A18]/20"
+      className="scroll-mt-20 relative bg-[#F3F0E8] text-[#171A18] swiss-grid-light py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-b border-[#171A18]/20"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Exhibition Section Header */}

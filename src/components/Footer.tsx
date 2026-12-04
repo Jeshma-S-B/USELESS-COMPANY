@@ -33,6 +33,7 @@ export const Footer: React.FC = () => {
               {[
                 { label: 'HOME', id: 'home' },
                 { label: 'THE COLLECTION', id: 'collection' },
+                { label: 'MYSTERY VAULT', id: 'mystery-box' },
                 { label: 'OUR PHILOSOPHY', id: 'philosophy' },
                 { label: 'ABOUT', id: 'about' },
               ].map((link) => (

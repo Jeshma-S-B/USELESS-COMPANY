@@ -23,7 +23,7 @@ export const MysteryBoxSection: React.FC<MysteryBoxSectionProps> = ({
   return (
     <section
       id="mystery-box"
-      className="relative bg-[#EAE5DA] text-[#171A18] swiss-grid-light py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-[#171A18]/20"
+      className="scroll-mt-20 relative bg-[#EAE5DA] text-[#171A18] swiss-grid-light py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-[#171A18]/20"
     >
       <div className="max-w-[1440px] mx-auto">
         <div className="border border-[#171A18]/25 bg-[#171A18] text-[#F3F0E8] shadow-[0_28px_72px_rgba(23,26,24,0.2)]">

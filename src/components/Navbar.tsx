@@ -11,8 +11,9 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'HOME', href: '#home', index: '01' },
   { label: 'COLLECTION', href: '#collection', index: '02' },
-  { label: 'PHILOSOPHY', href: '#philosophy', index: '03' },
-  { label: 'ABOUT', href: '#about', index: '04' },
+  { label: 'MYSTERY VAULT', href: '#mystery-box', index: '03' },
+  { label: 'PHILOSOPHY', href: '#philosophy', index: '04' },
+  { label: 'ABOUT', href: '#about', index: '05' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -38,7 +39,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setScrolled(window.scrollY > 36);
 
-      const sections = ['home', 'collection', 'philosophy', 'about'];
+      const sections = [
+        'home',
+        'collection',
+        'mystery-box',
+        'philosophy',
+        'about',
+      ];
       const scrollPosition = window.scrollY + 180;
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -104,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center: Navigation (compact at md 768px, expanded at lg 1024px+) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-5 lg:gap-9"
+            className="hidden md:flex items-center md:gap-3.5 lg:gap-7 xl:gap-9"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href;

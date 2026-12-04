@@ -63,7 +63,7 @@ export const PhilosophySection: React.FC = () => {
   return (
     <section
       id="philosophy"
-      className="relative bg-[#171A18] text-[#F3F0E8] swiss-grid-dark py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="scroll-mt-20 relative bg-[#171A18] text-[#F3F0E8] swiss-grid-dark py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Architectural Manifesto Header */}
