@@ -2,6 +2,10 @@ import React, { useRef, useState } from 'react';
 import { X, Plus, Minus, Trash2, ArrowRight, Award } from 'lucide-react';
 import { Product } from '../data/products';
 import { useDialogA11y } from '../hooks/useDialogA11y';
+import {
+  CertificateData,
+  CertificateOfUselessness,
+} from './CertificateOfUselessness';
 
 export interface CartItem {
   product: Product;
@@ -29,12 +33,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [receiptCode, setReceiptCode] = useState('');
   const [receiptTotal, setReceiptTotal] = useState(0);
   const [certificateAdded, setCertificateAdded] = useState(true);
+  const [certificateData, setCertificateData] =
+    useState<CertificateData | null>(null);
 
   const drawerRef = useRef<HTMLElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const handleClose = () => {
     setCheckedOut(false);
+    setCertificateData(null);
     onClose();
   };
 
@@ -49,29 +56,58 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   const handleCheckout = () => {
-    const code = `USL-${Math.floor(100000 + Math.random() * 900000)}`;
+    const numericToken = Math.floor(100000 + Math.random() * 900000);
+    const code = `USL-${numericToken}`;
+    const randomSuffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+    const issueDate = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+
+    const snapshotItems = items.map((item) => ({
+      product: item.product,
+      quantity: item.quantity,
+    }));
+
     setReceiptCode(code);
     setReceiptTotal(subtotal);
+    setCertificateData(
+      certificateAdded
+        ? {
+            certificateId: `COU-${numericToken}-${randomSuffix}`,
+            dossierId: code,
+            issueDate,
+            items: snapshotItems,
+            totalProducts: totalCount,
+            totalAmount: subtotal,
+          }
+        : null
+    );
     setCheckedOut(true);
     onClearCart();
   };
+
+  const showingCertificate = Boolean(checkedOut && certificateData);
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Acquisition bag"
-      className="fixed inset-0 z-[80] bg-[#171A18]/80 backdrop-blur-sm flex justify-end"
+      className="cart-drawer-print-backdrop fixed inset-0 z-[80] bg-[#171A18]/80 backdrop-blur-sm flex justify-end"
       onClick={handleClose}
     >
       <aside
         ref={drawerRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#171A18] text-[#F3F0E8] border-l border-[#F3F0E8]/15 h-full flex flex-col justify-between shadow-[-24px_0_64px_rgba(0,0,0,0.45)]"
+        className={`cart-drawer-print-aside w-full ${
+          showingCertificate ? 'max-w-2xl' : 'max-w-md'
+        } bg-[#171A18] text-[#F3F0E8] border-l border-[#F3F0E8]/15 h-full flex flex-col justify-between shadow-[-24px_0_64px_rgba(0,0,0,0.45)] transition-[max-width] duration-300`}
       >
         {/* Header */}
-        <div className="p-6 border-b border-[#F3F0E8]/14 flex items-center justify-between">
+        <div className="no-print p-6 border-b border-[#F3F0E8]/14 flex items-center justify-between">
           <div>
             <div className="font-mono text-[10px] tracking-[0.2em] text-[#B69A67]">
               ACQUISITION BAG // {totalCount} ITEM{totalCount === 1 ? '' : 'S'}
@@ -92,56 +128,64 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="cart-drawer-print-scroll flex-1 overflow-y-auto p-4 sm:p-6">
           {checkedOut ? (
-            <div className="border border-[#B69A67]/45 bg-[#1E221F] p-6 space-y-5 shadow-[0_18px_48px_rgba(0,0,0,0.35)]">
-              <div className="flex items-center gap-3 text-[#B69A67]">
-                <Award className="w-6 h-6" />
-                <span className="font-mono text-xs font-bold tracking-[0.18em]">
-                  TRANSACTION SIMULATED
-                </span>
-              </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight">
-                CONGRATULATIONS ON BUYING NOTHING YOU NEEDED.
-              </h3>
-              <p className="text-sm text-[#F3F0E8]/80 leading-relaxed">
-                No actual money was charged, because even our checkout refuses
-                to be productive. Your simulated acquisition dossier has been
-                archived below.
-              </p>
-              <div className="border-t border-[#F3F0E8]/14 pt-4 font-mono text-xs space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-[#AAA99F]">DOSSIER ID:</span>
-                  <span className="text-[#B69A67] font-bold">
-                    {receiptCode}
+            <div className="space-y-6">
+              <div className="no-print border border-[#B69A67]/45 bg-[#1E221F] p-5 sm:p-6 space-y-5 shadow-[0_18px_48px_rgba(0,0,0,0.35)]">
+                <div className="flex items-center gap-3 text-[#B69A67]">
+                  <Award className="w-6 h-6" />
+                  <span className="font-mono text-xs font-bold tracking-[0.18em]">
+                    TRANSACTION SIMULATED
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#AAA99F]">SIMULATED REGRET:</span>
-                  <span>${receiptTotal.toLocaleString()}</span>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight">
+                  CONGRATULATIONS ON BUYING NOTHING YOU NEEDED.
+                </h3>
+                <p className="text-sm text-[#F3F0E8]/80 leading-relaxed">
+                  No actual money was charged, because even our checkout refuses
+                  to be productive. Your simulated acquisition dossier has been
+                  archived below.
+                </p>
+                <div className="border-t border-[#F3F0E8]/14 pt-4 font-mono text-xs space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-[#AAA99F]">DOSSIER ID:</span>
+                    <span className="text-[#B69A67] font-bold">
+                      {receiptCode}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#AAA99F]">SIMULATED REGRET:</span>
+                    <span>${receiptTotal.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#AAA99F]">PRACTICAL VALUE:</span>
+                    <span>$0.00</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#AAA99F]">CERTIFICATE:</span>
+                    <span className="text-[#F3F0E8]">
+                      {certificateData
+                        ? `ISSUED (${certificateData.certificateId})`
+                        : 'DECLINED'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#AAA99F]">SOCIAL PRESTIGE:</span>
+                    <span className="text-[#C6D0BE]">INEXPLICABLY HIGH</span>
+                  </div>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#AAA99F]">PRACTICAL VALUE:</span>
-                  <span>$0.00</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#AAA99F]">CERTIFICATE:</span>
-                  <span className="text-[#F3F0E8]">
-                    {certificateAdded ? 'INCLUDED ($0)' : 'DECLINED'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#AAA99F]">SOCIAL PRESTIGE:</span>
-                  <span className="text-[#C6D0BE]">INEXPLICABLY HIGH</span>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="w-full bg-[#B69A67] text-[#171A18] font-mono font-bold text-xs tracking-[0.16em] py-3.5 hover:bg-[#F3F0E8] transition-colors cursor-pointer"
+                >
+                  RETURN TO EMPTINESS
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="w-full bg-[#B69A67] text-[#171A18] font-mono font-bold text-xs tracking-[0.16em] py-3.5 hover:bg-[#F3F0E8] transition-colors cursor-pointer"
-              >
-                RETURN TO EMPTINESS
-              </button>
+
+              {certificateData && (
+                <CertificateOfUselessness data={certificateData} />
+              )}
             </div>
           ) : items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
@@ -220,7 +264,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               ))}
 
-              {/* Complimentary Irresponsibility Certificate */}
+              {/* Complimentary Certificate of Uselessness */}
               <label className="flex items-start gap-3 border border-[#F3F0E8]/14 bg-[#1E221F]/70 p-3.5 cursor-pointer hover:border-[#B69A67]/60 transition-colors">
                 <input
                   type="checkbox"
@@ -231,7 +275,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span className="font-mono text-[11px] text-[#F3F0E8]/85 leading-relaxed">
                   Include signed{' '}
                   <strong className="text-[#B69A67]">
-                    Certificate of Financial Irresponsibility
+                    Certificate of Uselessness
                   </strong>{' '}
                   (Complimentary — $0)
                 </span>

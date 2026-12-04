@@ -224,3 +224,60 @@
     display: none;
   }
 }
+
+/* Print-Only Layout for Certificate of Uselessness */
+@media print {
+  @page {
+    size: portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  #root,
+  #root > div {
+    background: #ffffff !important;
+    color: #171A18 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  #root > div > :not(.cart-drawer-print-backdrop) {
+    display: none !important;
+  }
+
+  .cart-drawer-print-backdrop,
+  .cart-drawer-print-aside,
+  .cart-drawer-print-scroll {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  .cart-drawer-print-backdrop .no-print {
+    display: none !important;
+  }
+
+  .certificate-print-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
