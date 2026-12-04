@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Search, ShoppingBag, Menu, X, ArrowUpRight } from 'lucide-react';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface NavbarProps {
   cartCount: number;
@@ -8,10 +9,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'HOME', href: '#home' },
-  { label: 'THE COLLECTION', href: '#collection' },
-  { label: 'OUR PHILOSOPHY', href: '#philosophy' },
-  { label: 'ABOUT', href: '#about' },
+  { label: 'HOME', href: '#home', index: '01' },
+  { label: 'COLLECTION', href: '#collection', index: '02' },
+  { label: 'PHILOSOPHY', href: '#philosophy', index: '03' },
+  { label: 'ABOUT', href: '#about', index: '04' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -23,9 +24,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
 
+  const mobileDialogRef = useRef<HTMLDivElement>(null);
+  const mobileCloseBtnRef = useRef<HTMLButtonElement>(null);
+
+  useDialogA11y(
+    mobileMenuOpen,
+    () => setMobileMenuOpen(false),
+    mobileDialogRef,
+    mobileCloseBtnRef
+  );
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
 
       const sections = ['home', 'collection', 'philosophy', 'about'];
       const scrollPosition = window.scrollY + 180;
@@ -65,27 +76,35 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#111511]/95 backdrop-blur-md border-b border-[#F4F1E8]/15 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-            : 'bg-transparent border-b border-transparent py-5'
+            ? 'bg-[#171A18]/92 backdrop-blur-md border-b border-[#F3F0E8]/12 py-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.35)]'
+            : 'bg-gradient-to-b from-[#171A18]/85 to-transparent border-b border-[#F3F0E8]/10 py-5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-          {/* Left: Logo */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-3 md:gap-4">
+          {/* Left: Brand Lockup */}
           <a
             href="#home"
             onClick={(e) => handleLinkClick(e, '#home')}
-            className="group flex items-center gap-2.5 text-[#F4F1E8] focus:outline-none"
+            className="group flex items-center gap-2.5 text-[#F3F0E8] shrink-0"
           >
-            <span className="inline-block w-2.5 h-2.5 bg-[#B8F542] transition-transform duration-300 group-hover:rotate-45" />
-            <span className="font-display font-bold text-lg sm:text-xl tracking-[-0.04em] uppercase">
-              THE USELESS<sup className="text-[#B8F542] ml-0.5 text-xs">®</sup>
+            <span className="relative flex items-center justify-center w-3.5 h-3.5 border border-[#B69A67]/70 transition-transform duration-300 group-hover:rotate-45">
+              <span className="w-1.5 h-1.5 bg-[#B69A67]" />
             </span>
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-display font-bold text-base sm:text-lg tracking-[-0.04em] uppercase whitespace-nowrap">
+                THE USELESS
+                <sup className="text-[#B69A67] ml-0.5 text-[10px]">®</sup>
+              </span>
+              <span className="hidden xl:inline-block font-mono text-[10px] tracking-[0.2em] text-[#AAA99F] border-l border-[#F3F0E8]/15 pl-2.5">
+                ZÜRICH
+              </span>
+            </div>
           </a>
 
-          {/* Center: Navigation */}
+          {/* Center: Navigation (compact at md 768px, expanded at lg 1024px+) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-8 lg:gap-11"
+            className="hidden md:flex items-center gap-5 lg:gap-9"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href;
@@ -94,16 +113,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`relative font-mono text-[11px] tracking-[0.18em] uppercase transition-colors duration-200 py-1 ${
+                  className={`group relative flex items-baseline gap-1.5 font-mono text-[10px] lg:text-[11px] tracking-[0.16em] lg:tracking-[0.18em] uppercase transition-colors duration-200 py-1 whitespace-nowrap ${
                     isActive
-                      ? 'text-[#B8F542]'
-                      : 'text-[#F4F1E8]/80 hover:text-[#F4F1E8]'
+                      ? 'text-[#F3F0E8]'
+                      : 'text-[#AAA99F] hover:text-[#F3F0E8]'
                   }`}
                 >
-                  {link.label}
                   <span
-                    className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#B8F542] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0'
+                    className={`hidden lg:inline text-[10px] transition-colors ${
+                      isActive
+                        ? 'text-[#B69A67]'
+                        : 'text-[#AAA99F]/80 group-hover:text-[#B69A67]'
+                    }`}
+                  >
+                    {link.index}
+                  </span>
+                  <span>{link.label}</span>
+                  <span
+                    className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#B69A67] transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-1/2'
                     }`}
                   />
                 </a>
@@ -112,34 +140,37 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right: Actions */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search useless products"
-              className="group flex items-center gap-2 text-[#F4F1E8] hover:text-[#B8F542] transition-colors p-1.5 cursor-pointer"
+              className="group flex items-center gap-2 border border-[#F3F0E8]/18 hover:border-[#B69A67] bg-[#1E221F]/80 px-2.5 lg:px-3 py-1.5 text-[#F3F0E8] hover:text-[#B69A67] transition-colors cursor-pointer"
             >
-              <Search className="w-[18px] h-[18px] stroke-[1.75]" />
-              <span className="hidden lg:inline font-mono text-[10px] tracking-[0.16em] text-[#777777] group-hover:text-[#B8F542] transition-colors">
+              <Search className="w-4 h-4 stroke-[1.75]" />
+              <span className="hidden lg:inline font-mono text-[10px] tracking-[0.16em] text-[#AAA99F] group-hover:text-[#F3F0E8] transition-colors">
                 SEARCH
               </span>
+              <kbd className="hidden lg:inline-block font-mono text-[10px] text-[#AAA99F] border border-[#F3F0E8]/18 px-1.5 py-0.5 leading-none">
+                /
+              </kbd>
             </button>
 
             <button
               type="button"
               onClick={onOpenCart}
               aria-label={`Open cart with ${cartCount} items`}
-              className="group relative flex items-center gap-2 border border-[#F4F1E8]/25 hover:border-[#B8F542] px-3 py-1.5 transition-colors cursor-pointer bg-[#111511]/40"
+              className="group relative flex items-center gap-2 border border-[#F3F0E8]/25 hover:border-[#B69A67] px-2.5 lg:px-3 py-1.5 transition-colors cursor-pointer bg-[#1E221F]/80"
             >
-              <ShoppingBag className="w-4 h-4 text-[#F4F1E8] group-hover:text-[#B8F542] transition-colors stroke-[1.75]" />
-              <span className="hidden sm:inline font-mono text-[10px] tracking-[0.16em] text-[#F4F1E8]">
+              <ShoppingBag className="w-4 h-4 text-[#F3F0E8] group-hover:text-[#B69A67] transition-colors stroke-[1.75]" />
+              <span className="hidden lg:inline font-mono text-[10px] tracking-[0.16em] text-[#F3F0E8]">
                 BAG
               </span>
               <span
-                className={`min-w-[20px] h-5 px-1 flex items-center justify-center font-mono text-[10px] font-bold transition-transform duration-200 ${
+                className={`min-w-[20px] h-5 px-1.5 flex items-center justify-center font-mono text-[10px] font-bold transition-colors duration-200 ${
                   cartCount > 0
-                    ? 'bg-[#B8F542] text-[#111511] scale-100'
-                    : 'bg-[#F4F1E8]/15 text-[#F4F1E8]'
+                    ? 'bg-[#B69A67] text-[#171A18]'
+                    : 'bg-[#173D32] text-[#F3F0E8]'
                 }`}
               >
                 {cartCount}
@@ -150,59 +181,79 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open mobile menu"
-              className="md:hidden text-[#F4F1E8] hover:text-[#B8F542] transition-colors p-1.5 cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden border border-[#F3F0E8]/22 p-1.5 text-[#F3F0E8] hover:border-[#B69A67] hover:text-[#B69A67] transition-colors cursor-pointer"
             >
-              <Menu className="w-6 h-6 stroke-[1.75]" />
+              <Menu className="w-5 h-5 stroke-[1.75]" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Screen Brutalist Menu */}
+      {/* Mobile Full-Screen Editorial Brutalist Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] bg-[#111511] text-[#F4F1E8] flex flex-col justify-between p-6 swiss-grid-dark">
-          <div className="flex items-center justify-between border-b border-[#F4F1E8]/15 pb-4">
-            <span className="font-display font-bold text-xl tracking-[-0.04em]">
-              THE USELESS<sup className="text-[#B8F542]">®</sup>
-            </span>
+        <div
+          ref={mobileDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          tabIndex={-1}
+          className="fixed inset-0 z-[60] bg-[#171A18] text-[#F3F0E8] flex flex-col justify-between p-6 swiss-grid-dark"
+        >
+          <div className="flex items-center justify-between border-b border-[#F3F0E8]/15 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 bg-[#B69A67]" />
+              <span className="font-display font-bold text-lg tracking-[-0.04em]">
+                THE USELESS<sup className="text-[#B69A67] text-[10px]">®</sup>
+              </span>
+            </div>
             <button
+              ref={mobileCloseBtnRef}
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close mobile menu"
-              className="p-2 border border-[#F4F1E8]/25 text-[#F4F1E8] hover:bg-[#B8F542] hover:text-[#111511] transition-colors cursor-pointer"
+              className="p-2 border border-[#F3F0E8]/25 text-[#F3F0E8] hover:bg-[#B69A67] hover:text-[#171A18] hover:border-[#B69A67] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-5 my-auto">
-            {NAV_LINKS.map((link, idx) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="group flex items-baseline justify-between border-b border-[#F4F1E8]/10 pb-4"
-              >
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-[#B8F542]">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-display font-bold text-4xl tracking-[-0.03em] group-hover:text-[#B8F542] transition-colors">
-                    {link.label}
-                  </span>
-                </div>
-                <ArrowUpRight className="w-6 h-6 text-[#777777] group-hover:text-[#B8F542]" />
-              </a>
-            ))}
+          <div className="flex flex-col gap-2 my-auto">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className="group flex items-center justify-between border-b border-[#F3F0E8]/12 py-4"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-xs text-[#B69A67]">
+                      {link.index}
+                    </span>
+                    <span
+                      className={`font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] transition-colors ${
+                        isActive
+                          ? 'text-[#B69A67]'
+                          : 'text-[#F3F0E8] group-hover:text-[#B69A67]'
+                      }`}
+                    >
+                      {link.label}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-[#AAA99F] group-hover:text-[#B69A67] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              );
+            })}
           </div>
 
-          <div className="pt-4 border-t border-[#F4F1E8]/15 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#777777]">
+          <div className="pt-4 border-t border-[#F3F0E8]/15 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#AAA99F]">
             <span>WE SELL NOTHING YOU NEED.</span>
-            <span className="text-[#B8F542]">USEFULNESS: 0.00%</span>
+            <span className="text-[#C6D0BE]">UTILITY: 0.00%</span>
           </div>
         </div>
       )}
     </>
   );
 };
-

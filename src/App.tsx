@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PRODUCTS, Product } from './data/products';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -18,6 +18,27 @@ export function App() {
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(
     null
   );
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen(true);
+      } else if (!isTyping && e.key === '/' && !isCartOpen && !inspectedProduct) {
+        e.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isCartOpen, inspectedProduct]);
 
   const handleAddToCart = (product: Product, quantity = 1) => {
     setCartItems((prev) => {
@@ -61,7 +82,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#111511] text-[#F4F1E8]">
+    <div className="min-h-screen bg-[#171A18] text-[#F3F0E8]">
       <Navbar
         cartCount={totalCartCount}
         onOpenCart={() => setIsCartOpen(true)}

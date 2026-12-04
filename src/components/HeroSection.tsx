@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Product } from '../data/products';
 
 interface HeroSectionProps {
@@ -14,18 +14,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onInspectProduct,
 }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener('change', updatePreference);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     setMousePos({ x: normX, y: normY });
   };
 
+  const handleMouseLeave = () => {
+    setMousePos({ x: 0, y: 0 });
+  };
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
   };
 
@@ -33,106 +50,140 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen bg-[#111511] text-[#F4F1E8] swiss-grid-dark overflow-hidden flex flex-col justify-between pt-24 pb-8 px-5 sm:px-8 lg:px-12"
+      onMouseLeave={handleMouseLeave}
+      className="relative min-h-[100svh] bg-[#171A18] text-[#F3F0E8] swiss-grid-dark overflow-hidden flex flex-col pt-20 pb-5 px-5 sm:px-8 lg:px-12"
     >
-      {/* Decorative Acid Lime Radial Glow + Architectural Crosshairs */}
+      {/* Subtle Museum Spotlight Gradients */}
       <div
-        className="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full opacity-[0.09] blur-[110px]"
-        style={{ backgroundColor: '#B8F542' }}
+        className="pointer-events-none absolute -top-24 right-[8%] w-[520px] h-[520px] rounded-full opacity-[0.26] blur-[140px]"
+        style={{ backgroundColor: '#173D32' }}
       />
-      <div className="pointer-events-none absolute top-28 left-8 hidden xl:block font-mono text-[10px] tracking-[0.2em] text-[#777777] rotate-90 origin-top-left">
-        SYS.REF // 00-USELESS-EDITION
-      </div>
+      <div
+        className="pointer-events-none absolute bottom-16 right-[20%] w-[360px] h-[360px] rounded-full opacity-[0.1] blur-[120px]"
+        style={{ backgroundColor: '#B69A67' }}
+      />
 
-      {/* Top Editorial Telemetry Bar */}
-      <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 border-y border-[#F4F1E8]/15 py-3 font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#777777] animate-reveal-1">
+      {/* Top Exhibition Telemetry Bar */}
+      <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 border-y border-[#F3F0E8]/14 py-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-[#AAA99F] animate-reveal-1">
         <div className="flex items-center gap-3">
-          <span className="inline-block w-2 h-2 bg-[#B8F542] animate-pulse" />
-          <span className="text-[#F4F1E8]">THE WORLD&apos;S MOST USELESS COMPANY</span>
+          <span className="inline-block w-1.5 h-1.5 bg-[#B69A67]" />
+          <span className="text-[#F3F0E8]">THE USELESS® — ZÜRICH GALLERY</span>
         </div>
-        <div className="hidden md:block">
-          47.3769° N, 8.5417° E — ZÜRICH / NOWHERE
+        <div className="hidden md:block text-[#C6D0BE]">
+          EXHIBITION NO. 01 // THE FUTURE OF NOTHING
         </div>
         <div className="flex items-center gap-4">
           <span>UTILITY: 0.00%</span>
-          <span className="text-[#B8F542] font-bold">WE SELL NOTHING YOU NEED.</span>
+          <span className="text-[#B69A67] font-bold">
+            WE SELL NOTHING YOU NEED.
+          </span>
         </div>
       </div>
 
-      {/* Main Asymmetrical Hero Grid */}
-      <div className="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center my-auto py-8 lg:py-10">
-        {/* Left: Massive Swiss Typography + Copy + CTAs */}
-        <div className="lg:col-span-7 relative z-10 flex flex-col">
-          <div className="inline-flex items-center gap-2 self-start border border-[#B8F542]/40 bg-[#B8F542]/10 px-3 py-1 mb-6 animate-reveal-1">
-            <Sparkles className="w-3.5 h-3.5 text-[#B8F542]" />
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#B8F542] uppercase">
-              ARCHIVE SEASON 2026 // NON-ESSENTIAL OBJECTS
+      {/* Unified Split-Screen Exhibition Grid */}
+      <div className="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center py-5 lg:py-6 border-b border-[#F3F0E8]/12">
+        {/* Left Exhibition Wall: Oversized Editorial Typography */}
+        <div className="lg:col-span-6 lg:pr-10 xl:pr-14 flex flex-col justify-center relative z-10">
+          <div className="inline-flex items-center gap-3 self-start border border-[#B69A67]/45 bg-[#1E221F] px-3.5 py-1.5 mb-5 animate-reveal-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B69A67]" />
+            <span className="font-mono text-[10px] tracking-[0.2em] text-[#C6D0BE] uppercase">
+              ARCHIVE SEASON 2026 <span className="text-[#B69A67]">//</span>{' '}
+              MONOGRAPH
             </span>
           </div>
 
-          <h1 className="font-display font-bold uppercase tracking-[-0.05em] leading-[0.86] text-[clamp(3.3rem,8.4vw,8.2rem)] animate-reveal-2">
-            <span className="block text-[#F4F1E8]">BUY NOTHING.</span>
-            <span className="block text-[#B8F542] relative">
-              NEED EVERYTHING.
-              <span className="hidden sm:inline-block align-top ml-3 font-mono text-xs tracking-[0.18em] text-[#777777] font-normal">
-                (™)
+          <h1 className="font-display font-bold uppercase tracking-[-0.055em] leading-[0.84] text-[clamp(3.2rem,7.2vw,7.4rem)] animate-reveal-2">
+            <span className="block text-[#F3F0E8]">THE FUTURE</span>
+            <span className="block mt-1">
+              <span className="font-serif-editorial italic font-normal lowercase tracking-[-0.01em] text-[#B69A67] pr-3 sm:pr-4">
+                of
               </span>
+              <span className="text-[#F3F0E8]">NOTHING.</span>
             </span>
           </h1>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start animate-reveal-3">
-            <div className="sm:col-span-8">
-              <p className="text-[#F4F1E8]/80 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-                Welcome to the future of unnecessary luxury. Discover products
-                you never needed, but suddenly cannot live without.
-              </p>
+          <p className="mt-5 text-[#F3F0E8]/85 text-base sm:text-lg leading-relaxed max-w-xl font-normal animate-reveal-3">
+            An architectural exhibition of rare, Swiss-engineered objects
+            liberated from utility. Designed for collectors who desire luxury
+            without a single practical excuse.
+          </p>
+
+          {/* Architectural Catalog Plaque */}
+          <div className="mt-6 grid grid-cols-3 border border-[#F3F0E8]/16 bg-[#1E221F]/75 max-w-xl font-mono animate-reveal-3">
+            <div className="p-3.5 border-r border-[#F3F0E8]/14">
+              <div className="text-[10px] tracking-[0.14em] text-[#AAA99F]">
+                CURATION
+              </div>
+              <div className="text-xs text-[#F3F0E8] font-bold mt-1">
+                ZÜRICH
+              </div>
             </div>
-            <div className="sm:col-span-4 border-l border-[#F4F1E8]/20 pl-4 font-mono text-[10px] tracking-[0.14em] text-[#777777] space-y-1">
-              <div className="text-[#F4F1E8]">STATUS: AVAILABLE</div>
-              <div>PURPOSE: NONE FOUND</div>
-              <div className="text-[#B8F542]">DESIRE: ELEVATED</div>
+            <div className="p-3.5 border-r border-[#F3F0E8]/14">
+              <div className="text-[10px] tracking-[0.14em] text-[#AAA99F]">
+                EDITION
+              </div>
+              <div className="text-xs text-[#C6D0BE] font-bold mt-1">
+                2026 ARCHIVE
+              </div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-[10px] tracking-[0.14em] text-[#AAA99F]">
+                UTILITY
+              </div>
+              <div className="text-xs text-[#B69A67] font-bold mt-1">
+                0.00%
+              </div>
             </div>
           </div>
 
           {/* CTA Buttons */}
-          <div className="mt-9 flex flex-wrap items-center gap-4 animate-reveal-4">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4 animate-reveal-4">
             <button
               type="button"
               onClick={() => scrollToSection('collection')}
-              className="group relative inline-flex items-center gap-3 bg-[#B8F542] text-[#111511] font-mono font-bold text-xs tracking-[0.16em] uppercase px-7 py-4 transition-all duration-300 hover:bg-[#F4F1E8] cursor-pointer"
+              className="group inline-flex items-center gap-3.5 bg-[#B69A67] text-[#171A18] border border-[#B69A67] font-mono font-bold text-xs tracking-[0.18em] uppercase px-8 py-4.5 shadow-[0_14px_36px_rgba(182,154,103,0.22)] transition-all duration-300 hover:bg-[#F3F0E8] hover:border-[#F3F0E8] cursor-pointer"
             >
-              <span>EXPLORE THE USELESS</span>
+              <span>ENTER EXHIBITION</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
 
             <button
               type="button"
               onClick={() => scrollToSection('philosophy')}
-              className="group inline-flex items-center gap-3 border border-[#F4F1E8]/35 text-[#F4F1E8] font-mono text-xs tracking-[0.16em] uppercase px-7 py-4 transition-all duration-300 hover:border-[#B8F542] hover:text-[#B8F542] cursor-pointer"
+              className="inline-flex items-center gap-3 border border-[#F3F0E8]/28 text-[#F3F0E8] font-mono text-xs tracking-[0.18em] uppercase px-6 py-4.5 transition-colors duration-300 hover:border-[#B69A67] hover:text-[#B69A67] cursor-pointer"
             >
-              <span>DISCOVER OUR PHILOSOPHY</span>
+              <span>READ MANIFESTO</span>
             </button>
           </div>
         </div>
 
-        {/* Right: 3D-Inspired Floating Product Composition */}
-        <div className="lg:col-span-5 relative flex items-center justify-center animate-reveal-3">
+        {/* Right Sculpture Plinth: Floating PURE NOTHING™ Composition */}
+        <div className="lg:col-span-6 lg:border-l lg:border-[#F3F0E8]/14 lg:pl-10 xl:pl-14 flex items-center justify-center relative pb-6 sm:pb-7 lg:pb-3 animate-reveal-3">
           <div
-            className="relative w-full max-w-[490px] aspect-[4/4.6] transition-transform duration-300 ease-out"
-            style={{
-              transform: `perspective(1200px) rotateY(${mousePos.x * 6}deg) rotateX(${
-                -mousePos.y * 6
-              }deg)`,
-            }}
+            className="relative w-full max-w-[430px] sm:max-w-[480px] lg:max-w-[530px] aspect-[4/4.25] transition-transform duration-500 ease-out"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    transform: `perspective(1400px) rotateY(${
+                      mousePos.x * 4.5
+                    }deg) rotateX(${-mousePos.y * 4.5}deg)`,
+                  }
+            }
           >
-            {/* Architectural Lime Frame Accent */}
-            <div className="absolute -inset-3 border border-[#B8F542]/30 pointer-events-none" />
-            <div className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-[#B8F542]" />
-            <div className="absolute -bottom-3 -right-3 w-5 h-5 border-b-2 border-r-2 border-[#B8F542]" />
+            {/* Gallery Vitrine Outer Frame */}
+            <div className="absolute -inset-2.5 sm:-inset-3 border border-[#F3F0E8]/14 pointer-events-none" />
+            <div className="absolute -top-2.5 sm:-top-3 -left-2.5 sm:-left-3 w-4 h-4 border-t border-l border-[#B69A67]" />
+            <div className="absolute -top-2.5 sm:-top-3 -right-2.5 sm:-right-3 w-4 h-4 border-t border-r border-[#C6D0BE]/50" />
+            <div className="absolute -bottom-2.5 sm:-bottom-3 -left-2.5 sm:-left-3 w-4 h-4 border-b border-l border-[#C6D0BE]/50" />
+            <div className="absolute -bottom-2.5 sm:-bottom-3 -right-2.5 sm:-right-3 w-4 h-4 border-b border-r border-[#B69A67]" />
 
-            {/* Rotating Circular Seal */}
-            <div className="absolute -top-9 -right-5 sm:-right-9 z-30 w-24 h-24 sm:w-28 sm:h-28 pointer-events-none">
-              <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
+            {/* Rotating Gallery Seal */}
+            <div className="absolute -top-6 -right-3 sm:-right-7 z-30 w-22 h-22 sm:w-26 sm:h-26 pointer-events-none">
+              <svg
+                viewBox="0 0 120 120"
+                className="w-full h-full animate-spin-slow"
+              >
                 <defs>
                   <path
                     id="useless-seal-path"
@@ -143,100 +194,109 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   cx="60"
                   cy="60"
                   r="56"
-                  fill="#111511"
-                  stroke="#B8F542"
+                  fill="#171A18"
+                  stroke="#B69A67"
+                  strokeOpacity="0.65"
                   strokeWidth="1"
                 />
                 <text
-                  fill="#B8F542"
-                  fontSize="8.3"
+                  fill="#C6D0BE"
+                  fontSize="8.1"
                   fontFamily="Space Mono, monospace"
-                  letterSpacing="2.2"
+                  letterSpacing="2.1"
                 >
                   <textPath href="#useless-seal-path">
-                    CERTIFIED USELESS • 0.00% UTILITY •
+                    THE FUTURE OF NOTHING • 0.00% •
                   </textPath>
                 </text>
               </svg>
-              <div className="absolute inset-0 flex items-center justify-center font-mono text-[10px] font-bold text-[#F4F1E8]">
-                0%
+              <div className="absolute inset-0 flex items-center justify-center font-mono text-[10px] font-bold text-[#B69A67]">
+                01
               </div>
             </div>
 
-            {/* Primary Floating Product Frame */}
+            {/* Primary Floating Sculpture Frame */}
             <div
               onClick={() => onInspectProduct(featuredProduct)}
               role="button"
               tabIndex={0}
+              aria-label={`Inspect ${featuredProduct.name}`}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
                   onInspectProduct(featuredProduct);
                 }
               }}
-              className="group relative w-full h-full bg-[#181D18] border border-[#F4F1E8]/20 overflow-hidden cursor-pointer shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
+              className="group relative w-full h-full bg-[#1E221F] border border-[#F3F0E8]/18 overflow-hidden cursor-pointer shadow-[0_36px_90px_rgba(0,0,0,0.65)]"
             >
-              <img
-                src={featuredProduct.image}
-                alt={featuredProduct.name}
-                className="w-full h-full object-cover animate-float-slow transition-transform duration-700 group-hover:scale-105"
-              />
+              <div className="w-full h-full overflow-hidden transition-transform duration-700 ease-out group-hover:scale-105">
+                <img
+                  src={featuredProduct.image}
+                  alt={featuredProduct.name}
+                  className="w-full h-full object-cover animate-float-slow"
+                />
+              </div>
 
-              {/* Subtle Overlay Telemetry */}
-              <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-between bg-gradient-to-b from-[#111511]/85 to-transparent">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#B8F542]">
-                  {featuredProduct.sku} // HERO OBJECT
+              {/* Top Exhibit Telemetry */}
+              <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-between bg-gradient-to-b from-[#171A18]/85 via-[#171A18]/35 to-transparent">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#B69A67]">
+                  EXHIBIT {featuredProduct.index} // {featuredProduct.sku}
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-[#F4F1E8]/80">
-                  X:{Math.round(mousePos.x * 50)} Y:{Math.round(mousePos.y * 50)}
+                <span className="font-mono text-[10px] tracking-[0.14em] text-[#C6D0BE]">
+                  {featuredProduct.edition}
                 </span>
               </div>
 
-              {/* Bottom Caption Plate */}
-              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#111511] via-[#111511]/90 to-transparent flex items-end justify-between gap-4">
+              {/* Museum Caption Plaque */}
+              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#171A18] via-[#171A18]/92 to-transparent flex items-end justify-between gap-4 border-t border-[#F3F0E8]/12">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-[#777777]">
+                  <p className="font-serif-editorial italic text-base text-[#C6D0BE]">
                     {featuredProduct.subtitle}
                   </p>
-                  <h2 className="font-display font-bold text-2xl tracking-[-0.03em] text-[#F4F1E8] mt-0.5">
+                  <h2 className="font-display font-bold text-2xl tracking-[-0.03em] text-[#F3F0E8] mt-0.5">
                     {featuredProduct.name}
                   </h2>
                 </div>
-                <div className="text-right">
-                  <div className="font-mono text-sm font-bold text-[#B8F542]">
+                <div className="text-right shrink-0">
+                  <div className="font-mono text-sm font-bold text-[#B69A67]">
                     ${featuredProduct.price.toLocaleString()}
                   </div>
-                  <div className="font-mono text-[9px] tracking-[0.16em] text-[#F4F1E8]/70 group-hover:text-[#B8F542] transition-colors">
-                    INSPECT OBJECT →
+                  <div className="font-mono text-[10px] tracking-[0.14em] text-[#AAA99F] group-hover:text-[#F3F0E8] transition-colors mt-0.5">
+                    VIEW EXHIBIT →
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Secondary Floating Mini-Card */}
+            {/* Secondary Counter-Parallax Exhibit Plaque */}
             <button
               type="button"
               onClick={() => onInspectProduct(secondaryProduct)}
-              style={{
-                transform: `translate3d(${mousePos.x * -14}px, ${
-                  mousePos.y * -14
-                }px, 30px)`,
-              }}
-              className="hidden sm:flex items-center gap-3 absolute -bottom-7 -left-10 z-20 bg-[#F4F1E8] text-[#111511] border border-[#111511] p-2.5 pr-4 shadow-[8px_8px_0px_#B8F542] transition-transform duration-200 hover:bg-[#B8F542] cursor-pointer text-left"
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      transform: `translate3d(${mousePos.x * -9}px, ${
+                        mousePos.y * -9
+                      }px, 24px)`,
+                    }
+              }
+              className="hidden sm:flex items-center gap-3.5 absolute -bottom-5 -left-4 lg:-left-7 z-20 bg-[#F3F0E8] text-[#171A18] border border-[#171A18]/25 hover:border-[#B69A67] p-2.5 pr-4 shadow-[0_20px_44px_rgba(0,0,0,0.45)] transition-colors duration-200 hover:bg-[#EAE5DA] cursor-pointer text-left"
             >
               <img
                 src={secondaryProduct.image}
                 alt={secondaryProduct.name}
-                className="w-14 h-14 object-cover border border-[#111511]/20"
+                className="w-14 h-14 object-cover border border-[#171A18]/20"
               />
               <div>
-                <div className="font-mono text-[9px] tracking-[0.16em] text-[#777777]">
-                  ALSO USELESS // {secondaryProduct.sku}
+                <div className="font-mono text-[10px] tracking-[0.14em] text-[#57564F]">
+                  EXHIBIT {secondaryProduct.index} // {secondaryProduct.sku}
                 </div>
                 <div className="font-display font-bold text-sm tracking-[-0.02em]">
                   {secondaryProduct.name}
                 </div>
-                <div className="font-mono text-xs font-bold mt-0.5">
-                  ${secondaryProduct.price}
+                <div className="font-mono text-xs font-bold text-[#173D32] mt-0.5">
+                  ${secondaryProduct.price.toLocaleString()}
                 </div>
               </div>
             </button>
@@ -245,24 +305,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Bottom Scroll Indicator */}
-      <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between pt-4 border-t border-[#F4F1E8]/10">
+      <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between pt-3.5">
         <button
           type="button"
           onClick={() => scrollToSection('collection')}
-          className="group flex items-center gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] text-[#F4F1E8]/70 hover:text-[#B8F542] transition-colors cursor-pointer"
+          className="group flex items-center gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#F3F0E8]/85 hover:text-[#B69A67] transition-colors cursor-pointer"
         >
-          <span className="flex items-center justify-center w-7 h-7 border border-[#F4F1E8]/25 group-hover:border-[#B8F542] transition-colors">
-            <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#B8F542]" />
+          <span className="flex items-center justify-center w-7 h-7 border border-[#F3F0E8]/25 group-hover:border-[#B69A67] transition-colors">
+            <ArrowDown className="w-3.5 h-3.5 text-[#B69A67] transition-transform group-hover:translate-y-0.5" />
           </span>
-          <span>SCROLL TO WASTE YOUR TIME</span>
+          <span>EXPLORE PERMANENT EXHIBITION</span>
         </button>
 
-        <div className="hidden sm:flex items-center gap-6 font-mono text-[10px] tracking-[0.16em] text-[#777777]">
-          <span>NO REFUNDS ON REALIZATION</span>
-          <span className="text-[#B8F542]">[ 06 OBJECTS ARCHIVED ]</span>
+        <div className="hidden sm:flex items-center gap-6 font-mono text-[10px] tracking-[0.16em] text-[#AAA99F]">
+          <span>GALLERY HOURS: INDEFINITE</span>
+          <span className="text-[#C6D0BE]">[ 06 EXHIBITS ARCHIVED ]</span>
         </div>
       </div>
     </section>
   );
 };
-

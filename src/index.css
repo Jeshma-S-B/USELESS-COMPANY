@@ -2,19 +2,25 @@
 
 @theme {
   --font-display: "Space Grotesk", sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, serif;
   --font-mono: "Space Mono", monospace;
   --font-sans: "Inter", sans-serif;
 
-  --color-acid: #B8F542;
-  --color-carbon: #111511;
-  --color-ivory: #F4F1E8;
-  --color-concrete: #777777;
+  --color-obsidian: #171A18;
+  --color-obsidian-elevated: #1E221F;
+  --color-ivory: #F3F0E8;
+  --color-ivory-muted: #EAE5DA;
+  --color-forest: #173D32;
+  --color-brass: #B69A67;
+  --color-stone: #AAA99F;
+  --color-stone-dark: #57564F;
+  --color-sage: #C6D0BE;
 }
 
 @layer base {
   html {
-    background-color: #111511;
-    color: #F4F1E8;
+    background-color: #171A18;
+    color: #F3F0E8;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -23,8 +29,17 @@
     font-family: var(--font-display);
   }
 
+  .font-serif-editorial {
+    font-family: var(--font-serif-editorial);
+  }
+
   .font-mono {
     font-family: var(--font-mono);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #B69A67;
+    outline-offset: 2px;
   }
 }
 
@@ -33,13 +48,13 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #111511;
+  background: #171A18;
 }
 ::-webkit-scrollbar-thumb {
-  background: #333833;
+  background: #343935;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8F542;
+  background: #B69A67;
 }
 
 /* Marquee Ticker */
@@ -55,25 +70,25 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Floating 3D stage motion */
+/* Calm sculpture float with overscan scale to prevent edge exposure */
 @keyframes float-slow {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translateY(0px) rotate(0deg) scale(1.06);
   }
   50% {
-    transform: translateY(-14px) rotate(1.2deg);
+    transform: translateY(-9px) rotate(0.75deg) scale(1.06);
   }
 }
 
 .animate-float-slow {
-  animation: float-slow 6.5s ease-in-out infinite;
+  animation: float-slow 7.5s ease-in-out infinite;
 }
 
 @keyframes spin-slow {
@@ -86,14 +101,14 @@
 }
 
 .animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
+  animation: spin-slow 28s linear infinite;
 }
 
-/* Hero entrance reveal */
+/* Smooth editorial reveal */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -102,30 +117,41 @@
 }
 
 .animate-reveal-1 {
-  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 .animate-reveal-2 {
-  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 .animate-reveal-3 {
-  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 .animate-reveal-4 {
-  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+  animation: reveal-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
 }
 
 /* Subtle architectural grid background */
 .swiss-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(244, 241, 232, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 232, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(243, 240, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 240, 232, 0.035) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 
 .swiss-grid-light {
   background-image:
-    linear-gradient(to right, rgba(17, 21, 17, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 21, 17, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 26, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 26, 24, 0.05) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-reveal-1,
+  .animate-reveal-2,
+  .animate-reveal-3,
+  .animate-reveal-4 {
+    animation: none !important;
+  }
+}
