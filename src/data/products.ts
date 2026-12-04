@@ -1,3 +1,6 @@
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export interface Product {
   id: string;
   sku: string;
@@ -27,7 +30,7 @@ export const PRODUCTS: Product[] = [
     price: 1250,
     edition: 'LIMITED TO 500 CUBES',
     usefulnessScore: '0.00%',
-    image: '/images/pure-nothing.jpg',
+    image: assetUrl('images/pure-nothing.jpg'),
     surface: 'dark',
     shortPitch:
       'Museum-grade optical borosilicate housing 1,000 cubic centimeters of certified, artisanal nothing.',
@@ -51,7 +54,7 @@ export const PRODUCTS: Product[] = [
     price: 890,
     edition: 'NUMBERED SERIES',
     usefulnessScore: '0.00%',
-    image: '/images/monolith-brick.jpg',
+    image: assetUrl('images/monolith-brick.jpg'),
     surface: 'light',
     shortPitch:
       'CNC-milled from a solid billet of Grade-5 titanium. Too heavy to carry, too expensive to build with.',
@@ -75,7 +78,7 @@ export const PRODUCTS: Product[] = [
     price: 640,
     edition: 'ARCHIVE DROP',
     usefulnessScore: '0.00%',
-    image: '/images/blind-vision.jpg',
+    image: assetUrl('images/blind-vision.jpg'),
     surface: 'light',
     shortPitch:
       'Sculpted carbon-fiber frames featuring 100% opaque solid panels where lenses would normally go.',
@@ -99,7 +102,7 @@ export const PRODUCTS: Product[] = [
     price: 320,
     edition: 'LEFT FOOT ONLY',
     usefulnessScore: '0.00%',
-    image: '/images/solo-sock.jpg',
+    image: assetUrl('images/solo-sock.jpg'),
     surface: 'light',
     shortPitch:
       'One singular Inner Mongolian cashmere sock, anatomically tailored exclusively for the left foot.',
@@ -123,7 +126,7 @@ export const PRODUCTS: Product[] = [
     price: 2400,
     edition: 'AUDIOPHILE EDITION',
     usefulnessScore: '0.00%',
-    image: '/images/mute-speaker.jpg',
+    image: assetUrl('images/mute-speaker.jpg'),
     surface: 'dark',
     shortPitch:
       'A 14-watt Class-A amplifier connected to zero drivers. Turns on cleanly. Produces absolute silence.',
@@ -147,7 +150,7 @@ export const PRODUCTS: Product[] = [
     price: 480,
     edition: 'BATCH #009 — ROOM TEMP',
     usefulnessScore: '0.00%',
-    image: '/images/pre-melted-ice.jpg',
+    image: assetUrl('images/pre-melted-ice.jpg'),
     surface: 'light',
     shortPitch:
       'Hand-frozen Alpine cubes, gently thawed over 48 hours into pure liquid convenience.',
@@ -171,7 +174,7 @@ export const PRODUCTS: Product[] = [
     price: 1800,
     edition: 'WELDED SERIES — 300 UNITS',
     usefulnessScore: '0.00%',
-    image: '/images/void-cube.jpg',
+    image: assetUrl('images/void-cube.jpg'),
     surface: 'dark',
     shortPitch:
       'A precision-machined cube containing absolutely nothing, sealed forever.',
@@ -195,7 +198,7 @@ export const PRODUCTS: Product[] = [
     price: 420,
     edition: 'LEFT HAND EXCLUSIVE',
     usefulnessScore: '0.00%',
-    image: '/images/one-glove.jpg',
+    image: assetUrl('images/one-glove.jpg'),
     surface: 'light',
     shortPitch:
       'One premium glove. Its partner was never manufactured.',
@@ -219,7 +222,7 @@ export const PRODUCTS: Product[] = [
     price: 2100,
     edition: 'ZERO-CALIBRATION EDITION',
     usefulnessScore: '0.00%',
-    image: '/images/timeless-00.jpg',
+    image: assetUrl('images/timeless-00.jpg'),
     surface: 'dark',
     shortPitch:
       'An extraordinarily engineered clock that refuses to tell time.',
@@ -243,7 +246,7 @@ export const PRODUCTS: Product[] = [
     price: 3200,
     edition: 'MASTERING STUDIO ARCHIVE',
     usefulnessScore: '0.00%',
-    image: '/images/silence-box.jpg',
+    image: assetUrl('images/silence-box.jpg'),
     surface: 'dark',
     shortPitch:
       'An acoustic masterpiece engineered to produce absolutely no sound.',
@@ -267,7 +270,7 @@ export const PRODUCTS: Product[] = [
     price: 680,
     edition: 'VINTAGE 2026 — 500 ML',
     usefulnessScore: '0.00%',
-    image: '/images/air-reserve.jpg',
+    image: assetUrl('images/air-reserve.jpg'),
     surface: 'light',
     shortPitch:
       "A collector's bottle containing professionally packaged air.",
@@ -291,7 +294,7 @@ export const PRODUCTS: Product[] = [
     price: 1450,
     edition: '1×1 RESOLUTION EDITION',
     usefulnessScore: '0.00%',
-    image: '/images/final-pixel.jpg',
+    image: assetUrl('images/final-pixel.jpg'),
     surface: 'light',
     shortPitch:
       'A monumental presentation of one completely unnecessary pixel.',
