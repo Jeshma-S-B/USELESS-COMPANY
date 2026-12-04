@@ -61,11 +61,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         </button>
 
         {/* Left: Product Image */}
-        <div className="lg:col-span-6 bg-[#171A18] relative min-h-[300px] lg:min-h-[540px] border-b lg:border-b-0 lg:border-r border-[#171A18]/20">
+        <div className="lg:col-span-6 bg-[#171A18] relative min-h-[300px] lg:min-h-[540px] flex items-center justify-center px-6 pt-16 pb-16 sm:px-8 border-b lg:border-b-0 lg:border-r border-[#171A18]/20">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover"
+            className="max-w-[85%] max-h-[85%] w-auto h-auto object-contain shadow-[0_18px_44px_rgba(0,0,0,0.4)]"
           />
           <div className="absolute top-4 left-4 bg-[#F3F0E8]/95 text-[#171A18] font-mono font-bold text-[10px] tracking-[0.16em] px-3 py-1.5 border border-[#171A18]/30">
             {product.sku} // {product.edition}

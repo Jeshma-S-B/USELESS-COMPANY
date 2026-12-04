@@ -297,7 +297,11 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                         onInspectProduct(product);
                       }
                     }}
-                    className={`relative overflow-hidden cursor-pointer bg-[#171A18] border ${theme.border} ${
+                    className={`relative overflow-hidden cursor-pointer flex items-center justify-center border ${theme.border} ${
+                      product.surface === 'dark'
+                        ? 'bg-[#141715]'
+                        : 'bg-[#EAE5DA]'
+                    } ${
                       isSingleResult
                         ? 'aspect-[16/10] lg:aspect-[16/11]'
                         : isWideDesktopCard
@@ -305,14 +309,22 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                           : 'aspect-[4/3.7]'
                     }`}
                   >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
+                    <div className="w-full h-full flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                        className="max-w-[85%] max-h-[85%] w-auto h-auto object-contain shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
+                      />
+                    </div>
 
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171A18]/40 via-transparent to-[#171A18]/10" />
+                    <div
+                      className={`pointer-events-none absolute inset-0 ${
+                        product.surface === 'dark'
+                          ? 'bg-gradient-to-t from-[#171A18]/30 via-transparent to-[#171A18]/10'
+                          : 'bg-gradient-to-t from-[#171A18]/10 via-transparent to-transparent'
+                      }`}
+                    />
 
                     {/* Edition Label */}
                     <div className="absolute top-3 left-3 bg-[#171A18]/88 text-[#F3F0E8] border border-[#F3F0E8]/20 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em]">

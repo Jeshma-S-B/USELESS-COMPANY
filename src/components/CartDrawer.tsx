@@ -163,11 +163,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   key={product.id}
                   className="border border-[#F3F0E8]/14 p-3.5 flex gap-4 bg-[#1E221F]"
                 >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-20 h-24 object-cover border border-[#F3F0E8]/15 shrink-0"
-                  />
+                  <div className="w-20 h-24 flex items-center justify-center bg-[#141715] border border-[#F3F0E8]/15 shrink-0">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="max-w-[85%] max-h-[85%] w-auto h-auto object-contain"
+                    />
+                  </div>
                   <div className="flex-1 flex flex-col justify-between min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">

@@ -144,6 +144,66 @@
   background-size: 80px 80px;
 }
 
+/* Hero 3D Luxury Exhibition Helpers */
+.hero-stage-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-plane-back {
+  transform: translateZ(-28px);
+}
+
+.hero-plane-vitrine {
+  transform: translateZ(26px);
+}
+
+.hero-plane-plaque {
+  transform: translateZ(52px);
+}
+
+.hero-plane-seal {
+  transform: translateZ(72px);
+}
+
+.hero-metallic-text {
+  background: linear-gradient(
+    135deg,
+    #F3F0E8 0%,
+    #F3F0E8 42%,
+    #D6C29C 68%,
+    #B69A67 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hero-cta-sheen:hover::after,
+.hero-cta-sheen:focus-visible::after {
+  transform: translateX(130%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-float-slow,
@@ -153,5 +213,14 @@
   .animate-reveal-3,
   .animate-reveal-4 {
     animation: none !important;
+  }
+
+  .hero-stage-3d {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .hero-cta-sheen::after {
+    display: none;
   }
 }
