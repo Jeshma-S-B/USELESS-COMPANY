@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+
+  --color-acid: #B8F542;
+  --color-carbon: #111511;
+  --color-ivory: #F4F1E8;
+  --color-concrete: #777777;
+}
+
+@layer base {
+  html {
+    background-color: #111511;
+    color: #F4F1E8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111511;
+}
+::-webkit-scrollbar-thumb {
+  background: #333833;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8F542;
+}
+
+/* Marquee Ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating 3D stage motion */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Hero entrance reveal */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-1 {
+  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.animate-reveal-2 {
+  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+.animate-reveal-3 {
+  animation: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+.animate-reveal-4 {
+  animation: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+/* Subtle architectural grid background */
+.swiss-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 232, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 232, 0.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.swiss-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 21, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 21, 17, 0.07) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
