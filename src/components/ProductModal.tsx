@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Plus, Minus, ShieldAlert, Check } from 'lucide-react';
 import { Product } from '../data/products';
+import { formatProductPrice } from '../data/mysteryBox';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface ProductModalProps {
@@ -93,7 +94,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             <div className="mt-4 pb-4 border-b border-[#171A18]/15 flex items-baseline justify-between gap-3">
               <span className="font-display font-bold text-3xl text-[#171A18]">
-                ${product.price.toLocaleString()}
+                {formatProductPrice(product)}
               </span>
               <span className="font-mono text-[10px] tracking-[0.14em] text-[#57564F]">
                 EXCLUDING PRACTICALITY
@@ -169,7 +170,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 </>
               ) : (
                 <span>
-                  ADD TO BAG — ${(product.price * quantity).toLocaleString()}
+                  ADD TO BAG —{' '}
+                  {formatProductPrice({
+                    id: product.id,
+                    price: product.price * quantity,
+                  })}
                 </span>
               )}
             </button>

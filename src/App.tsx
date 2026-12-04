@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PRODUCTS, Product } from './data/products';
+import {
+  MYSTERY_BOX_PRODUCT,
+  loadCheckoutOpenState,
+  loadLastCheckout,
+} from './data/mysteryBox';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { CollectionSection } from './components/CollectionSection';
+import { MysteryBoxSection } from './components/MysteryBoxSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { AboutSection } from './components/AboutSection';
 import { ProductModal } from './components/ProductModal';
@@ -13,10 +19,17 @@ import { Footer } from './components/Footer';
 
 export function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState<boolean>(() =>
+    Boolean(loadCheckoutOpenState() && loadLastCheckout())
+  );
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(
     null
+  );
+
+  const searchableProducts = useMemo(
+    () => [...PRODUCTS, MYSTERY_BOX_PRODUCT],
+    []
   );
 
   useEffect(() => {
@@ -104,6 +117,11 @@ export function App() {
           onAddToCart={(product) => handleAddToCart(product, 1)}
         />
 
+        <MysteryBoxSection
+          onInspectProduct={setInspectedProduct}
+          onAddToCart={(product) => handleAddToCart(product, 1)}
+        />
+
         <PhilosophySection />
 
         <AboutSection />
@@ -129,7 +147,7 @@ export function App() {
       <SearchOverlay
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
-        products={PRODUCTS}
+        products={searchableProducts}
         onSelectProduct={setInspectedProduct}
       />
     </div>

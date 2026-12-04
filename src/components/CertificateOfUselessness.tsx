@@ -1,23 +1,17 @@
 import React from 'react';
 import { Printer, FileDown } from 'lucide-react';
-import { Product } from '../data/products';
+import {
+  MYSTERY_BOX_PRICE_INR,
+  MysteryCertificateData,
+  formatCurrencyAmount,
+  formatMixedTotals,
+  formatProductPrice,
+} from '../data/mysteryBox';
 
-export interface CertificateItem {
-  product: Product;
-  quantity: number;
-}
-
-export interface CertificateData {
-  certificateId: string;
-  dossierId: string;
-  issueDate: string;
-  items: CertificateItem[];
-  totalProducts: number;
-  totalAmount: number;
-}
+export type CertificateData = MysteryCertificateData;
 
 interface CertificateOfUselessnessProps {
-  data: CertificateData;
+  data: MysteryCertificateData;
 }
 
 export const CertificateOfUselessness: React.FC<CertificateOfUselessnessProps> = ({
@@ -26,6 +20,8 @@ export const CertificateOfUselessness: React.FC<CertificateOfUselessnessProps> =
   const handlePrint = () => {
     window.print();
   };
+
+  const exhibitLineCount = data.items.length + data.revealedBoxes.length;
 
   return (
     <div className="space-y-4">
@@ -94,8 +90,8 @@ export const CertificateOfUselessness: React.FC<CertificateOfUselessnessProps> =
           </div>
 
           {/* Certificate Metadata Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#171A18]/20 font-mono text-[10px]">
-            <div className="py-3 sm:pr-3 border-b sm:border-b-0 sm:border-r border-[#171A18]/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-[#171A18]/20 font-mono text-[10px]">
+            <div className="py-3 sm:pr-3 border-b lg:border-b-0 sm:border-r border-[#171A18]/15">
               <div className="text-[#57564F] tracking-[0.14em]">
                 CERTIFICATE ID
               </div>
@@ -106,32 +102,44 @@ export const CertificateOfUselessness: React.FC<CertificateOfUselessnessProps> =
                 {data.certificateId}
               </div>
             </div>
-            <div className="py-3 sm:px-3 border-b sm:border-b-0 sm:border-r border-[#171A18]/15">
+            <div className="py-3 sm:px-3 border-b lg:border-b-0 lg:border-r border-[#171A18]/15">
               <div className="text-[#57564F] tracking-[0.14em]">ISSUE DATE</div>
               <div className="font-bold text-xs text-[#171A18] mt-1">
                 {data.issueDate}
               </div>
             </div>
-            <div className="py-3 sm:pl-3">
+            <div className="py-3 sm:pr-3 lg:px-3 border-b sm:border-b-0 sm:border-r border-[#171A18]/15">
               <div className="text-[#57564F] tracking-[0.14em]">
                 TOTAL PRODUCTS
               </div>
               <div className="font-bold text-xs text-[#171A18] mt-1">
                 {data.totalProducts}{' '}
-                {data.totalProducts === 1 ? 'ITEM' : 'ITEMS'} ({data.items.length}{' '}
-                {data.items.length === 1 ? 'EXHIBIT' : 'EXHIBITS'})
+                {data.totalProducts === 1 ? 'ITEM' : 'ITEMS'} ({exhibitLineCount}{' '}
+                {exhibitLineCount === 1 ? 'ENTRY' : 'ENTRIES'})
+              </div>
+            </div>
+            <div className="py-3 sm:pl-3">
+              <div className="text-[#57564F] tracking-[0.14em]">
+                ACQUISITION TOTAL
+              </div>
+              <div
+                data-testid="certificate-total"
+                className="font-bold text-xs text-[#173D32] mt-1"
+              >
+                {formatMixedTotals(data.usdTotal, data.inrTotal)}
               </div>
             </div>
           </div>
 
           {/* Acquired Products Manifest */}
           <div className="py-4 border-b border-[#171A18]/20">
-            <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-[#57564F] mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.18em] text-[#57564F] mb-3">
               <span>CERTIFIED ACQUIRED EXHIBITS</span>
               <span>DOSSIER // {data.dossierId}</span>
             </div>
 
             <div className="divide-y divide-[#171A18]/14 border border-[#171A18]/20 bg-[#EAE5DA]/60">
+              {/* Standard Catalogue Purchases */}
               {data.items.map(({ product, quantity }) => (
                 <div
                   key={product.id}
@@ -164,7 +172,51 @@ export const CertificateOfUselessness: React.FC<CertificateOfUselessnessProps> =
                       UTILITY {product.usefulnessScore}
                     </span>
                     <span className="text-[11px] font-bold text-[#171A18]">
-                      ${(product.price * quantity).toLocaleString()}
+                      {formatProductPrice({
+                        id: product.id,
+                        price: product.price * quantity,
+                      })}
+                    </span>
+                  </div>
+                </div>
+              ))}
+
+              {/* Mystery Box Revealed Exhibits (Recorded at ₹199 each, never original catalogue price) */}
+              {data.revealedBoxes.map((box) => (
+                <div
+                  key={box.boxId}
+                  data-testid={`certificate-mystery-box-${box.boxNumber}`}
+                  className="p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F3F0E8]/70"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] tracking-[0.14em] text-[#57564F]">
+                      <span className="bg-[#173D32] text-[#F3F0E8] px-1.5 py-0.5 font-bold">
+                        MYSTERY BOX #{String(box.boxNumber).padStart(2, '0')}
+                      </span>
+                      <span className="font-bold text-[#173D32]">
+                        {box.product.sku}
+                      </span>
+                      <span>·</span>
+                      <span>{box.product.edition}</span>
+                      <span>·</span>
+                      <span className="bg-[#171A18] text-[#F3F0E8] px-1.5 py-0.5 font-bold">
+                        QTY 1
+                      </span>
+                    </div>
+                    <div className="font-display font-bold text-sm sm:text-base tracking-[-0.02em] text-[#171A18] mt-0.5">
+                      {box.product.name}
+                    </div>
+                    <div className="font-mono text-[9px] tracking-[0.12em] text-[#57564F] mt-0.5">
+                      REVEALED EXHIBIT // BLIND VAULT ACQUISITION
+                    </div>
+                  </div>
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 font-mono">
+                    <span className="bg-[#171A18] text-[#B69A67] text-[9px] font-bold tracking-[0.14em] px-2 py-0.5">
+                      UTILITY {box.product.usefulnessScore}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#173D32]">
+                      {formatCurrencyAmount(MYSTERY_BOX_PRICE_INR, 'INR')}
                     </span>
                   </div>
                 </div>

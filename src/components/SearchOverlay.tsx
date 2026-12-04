@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Search, X, ArrowUpRight } from 'lucide-react';
 import { Product } from '../data/products';
+import { formatProductPrice } from '../data/mysteryBox';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface SearchOverlayProps {
@@ -184,7 +185,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({
                     {product.name}
                   </div>
                   <div className="font-mono text-xs text-[#AAA99F]">
-                    ${product.price.toLocaleString()}
+                    {formatProductPrice(product)}
                   </div>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-[#AAA99F] group-hover:text-[#B69A67] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
