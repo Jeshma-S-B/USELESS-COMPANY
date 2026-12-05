@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Eye, ArrowUpRight, Check } from 'lucide-react';
 import { Product } from '../data/products';
+import { formatProductPrice } from '../data/mysteryBox';
 
 interface CollectionSectionProps {
   products: Product[];
@@ -313,6 +314,12 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
               } else if (idx === 3) {
                 colSpanClass = 'md:col-span-1 lg:col-span-8';
                 isWideDesktopCard = true;
+              } else if (
+                idx === filteredProducts.length - 1 &&
+                (filteredProducts.length - 4) % 2 === 1
+              ) {
+                colSpanClass = 'md:col-span-2 lg:col-span-12';
+                isWideDesktopCard = true;
               } else {
                 colSpanClass = 'md:col-span-1 lg:col-span-6';
               }
@@ -325,6 +332,12 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                 idx === 2
                   ? 'md:col-span-2 lg:col-span-4'
                   : 'md:col-span-1 lg:col-span-4';
+            } else if (
+              filteredProducts.length % 2 === 1 &&
+              idx === filteredProducts.length - 1
+            ) {
+              colSpanClass = 'md:col-span-2 lg:col-span-12';
+              isWideDesktopCard = true;
             }
 
             const isAdded = recentlyAddedId === product.id;
@@ -436,7 +449,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                       <span
                         className={`font-mono font-bold text-base sm:text-lg shrink-0 ${theme.priceColor}`}
                       >
-                        ${product.price.toLocaleString()}
+                        {formatProductPrice(product)}
                       </span>
                     </div>
                     <p
